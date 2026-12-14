@@ -51,7 +51,10 @@ def main():
     if seed!=history.get('seed') or args.rebuild or not (PROC/'events.parquet').exists():
         prepare(u)
     validate()
-    key=stamp([*cfg,*PROC.glob('*.parquet'),*ARCH.glob('*'),*list((ROOT/'src').glob('*.py'))])
+    # Engineering writes release_log during a build. Include it in the final fingerprint.
+    def build_key():
+        return stamp([*cfg,*PROC.glob('*.parquet'),*ARCH.glob('*'),*(ROOT/'src').glob('*.py')])
+    key=build_key()
     ui=stamp((ROOT/'ui').glob('*'))
     if key==history.get('key') and not args.rebuild and not args.module and all((OUT/n).exists() for n in history.get('outputs',[])):
         log('Validated prior computation. No changes to data, source or configuration.')
@@ -71,7 +74,7 @@ def main():
         importlib.import_module(name).main()
         log('Completed '+name)
     if not args.module:
-        history=dict(seed=seed,key=key,ui=ui,outputs=[n.name for n in OUT.iterdir() if n.is_file() and n.suffix in ['.csv','.xlsx','.parquet','.html','.local']])
+        history=dict(seed=seed,key=build_key(),ui=ui,outputs=[n.name for n in OUT.iterdir() if n.is_file() and n.suffix in ['.csv','.xlsx','.parquet','.html','.local']])
         state.write_text(json.dumps(history,indent=2))
     log('Done')
 if __name__=='__main__':main()
