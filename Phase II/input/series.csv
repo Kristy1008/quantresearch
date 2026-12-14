@@ -1,0 +1,52 @@
+ID,Ticker,Group,Type,Unit,Enabled
+Citi,CESIUSD Index,Aggregate,index,points,1
+CitiInflation,CSIIUSD Index,Inflation,index,points,1
+Bloomberg,ECSURPUS Index,Aggregate,index,score,1
+Housing,ECSUHOUS Index,Housing,index,score,1
+Industry,ECSUINUS Index,Activity,index,score,1
+Surveys,ECSUSUUS Index,Activity,index,score,1
+Labor,ECSULBUS Index,Labor,index,score,1
+Households,ECSUPEUS Index,Consumption,index,score,1
+Retail,ECSURTUS Index,Consumption,index,score,1
+BEInflation,BCMPUSIF Index,Inflation,index,score,1
+BEGrowth,BCMPUSGR Index,Activity,index,score,1
+CitiHard,CESIUSH Index,Activity,index,points,1
+CitiSoft,CESIUSS Index,Surveys,index,points,1
+CitiOther,CESIUSO Index,Other,index,points,1
+PolicyUncertainty,EPUCNUSD Index,Uncertainty,index,index,1
+CitiUncertainty,CECIUUSD Index,Uncertainty,index,index,1
+ProposedSpelling,ECSUSUS Index,Reject,index,unknown,1
+Y2,USGG2YR Index,Rates,market,percent,1
+Y10,USGG10YR Index,Rates,market,percent,1
+Real,USGGT10Y Index,Rates,market,percent,1
+BE,USGGBE10 Index,Rates,market,percent,1
+HY,LF98OAS Index,Credit,market,percent,1
+IG,LUACOAS Index,Credit,market,percent,1
+FCI,BFCIUS Index,Conditions,market,score,1
+VIX,VIX Index,Risk,market,percent,1
+Energy,S5ENRS Index,Energy,sector,price,1
+Materials,S5MATR Index,Materials,sector,price,1
+Industrials,S5INDU Index,Industrials,sector,price,1
+Discretionary,S5COND Index,Discretionary,sector,price,1
+Staples,S5CONS Index,Staples,sector,price,1
+Health,S5HLTH Index,Health,sector,price,1
+Financials,S5FINL Index,Financials,sector,price,1
+Tech,S5INFT Index,Tech,sector,price,1
+Communications,S5TELS Index,Communications,sector,price,1
+Utilities,S5UTIL Index,Utilities,sector,price,1
+RealEstate,S5RLST Index,RealEstate,sector,price,1
+Growth,SGX Index,Growth,style,price,1
+Value,SVX Index,Value,style,price,1
+Small,RUT Index,Small,style,price,1
+Equal,SPXEW Index,Equal,style,price,1
+CPI,CPI CHNG Index,Price,event,MoM %,1
+CoreCPI,CPUPXCHG Index,Price,event,MoM %,1
+Payroll,NFP TCH Index,Labor,event,thousands,1
+JoblessRate,USURTOT Index,Labor,event,percent,1
+Claims,INJCJC Index,Labor,event,thousands,1
+Sales,RSTAMOM Index,Demand,event,MoM %,1
+Manufacturing,NAPMPMI Index,Survey,event,index,1
+Services,NAPMNMI Index,Survey,event,index,1
+GDP,GDP CQOQ Index,Output,event,annualized QoQ %,1
+CorePCE,PCE CMOM Index,Price,event,MoM %,1
+SPXForward,SPX Index,Index,fundamental,index,1

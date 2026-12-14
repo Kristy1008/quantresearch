@@ -1,0 +1,13 @@
+through: '2026-12-11'
+begin: '2010-01-01'
+first_test: 2016
+early_fit: 2013
+horizons: [21,63,126]
+main: 63
+ridge: 0.2
+bootstraps: 1999
+seed: 41191
+max_additions: 3
+neutral: 0.2
+ismpivot: 50
+cpipivot: 2.5

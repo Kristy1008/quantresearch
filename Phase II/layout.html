@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Macro intelligence | US Equity Strategy • II</title>
+<style>
+:root{--ink:#112f43;--slate:#50697b;--paper:#f3f6f8;--line:#dce4e9;--teal:#08776f;--warm:#ac4d2e;--nav:#102c3e}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.53 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+aside{position:fixed;top:0;left:0;bottom:0;width:238px;background:var(--nav);overflow:auto;color:#d0dfe6;padding:24px 14px 30px}
+.brand{font:24px Georgia;padding:0 10px 22px;color:white;letter-spacing:-.6px}.brand i{color:#75dfc4;font-style:normal}
+aside small,.kicker,.small{display:block;font-size:10px;font-weight:700;letter-spacing:1.65px;text-transform:uppercase}
+aside small{margin:13px 10px 6px;color:#86a6b8}button{font:inherit;cursor:pointer;color:inherit}
+nav button{border:0;border-radius:5px;background:none;text-align:left;display:block;padding:8px 9px;font-size:13px;width:100%;line-height:1.25;margin:1px 0}
+nav button:hover{background:#1c4256}nav button.on{background:#245063;color:white;box-shadow:inset 3px 0 #70e0c3}nav b{font-size:11px;color:#8fc2c8;margin-right:10px}
+main{margin-left:238px;padding:0 clamp(18px,3vw,58px) 65px;max-width:1710px}.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:18px 0 14px;border-bottom:1px solid #ccd9df;margin-bottom:23px}
+.top span,.muted,.foot{font-size:12px;color:var(--slate)}.kicker{color:var(--teal);font-size:11px}
+h1,h2,h3,p{margin:0 0 12px}h1{font:normal clamp(29px,3vw,45px)/1.12 Georgia;letter-spacing:-1.1px;max-width:1140px}h2{font:normal 24px/1.2 Georgia}h3{font-size:16px;line-height:1.32}p{max-width:1050px}p:last-child{margin-bottom:0}.intro{color:#425e70;font-size:16px;max-width:1000px;margin-bottom:20px}
+.panel,.stats>div,details{background:white;border:1px solid var(--line);border-radius:8px;padding:19px 21px;margin-bottom:16px;min-width:0}
+.panel .foot{margin-top:10px;line-height:1.5}.pair,.stats{display:grid;gap:15px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.stats{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.stats>div{padding:14px 16px}.stats strong{display:block;font:30px Georgia;margin:4px 0;color:var(--teal)}.small{font-size:10px;color:var(--slate)}
+.controls{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:0 0 17px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+label{display:block;font-size:12px;color:var(--slate);font-weight:600}select,input{max-width:100%;display:block;margin-top:3px;padding:7px 9px;border:1px solid #b7c8cf;border-radius:5px;background:white;color:var(--ink);font:14px "Segoe UI",sans-serif}
+select{max-width:225px}input[type=checkbox]{display:inline;vertical-align:middle;accent-color:var(--teal)}.boxes{display:flex;gap:15px;flex-wrap:wrap;margin:-5px 0 14px}
+.scroll{overflow:auto;max-height:455px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}th,td{padding:8px 11px;text-align:right;border-bottom:1px solid #e6edef}th{position:sticky;top:0;background:#edf3f6;font-size:12px;color:#456075;z-index:1}th:first-child,td:first-child{text-align:left}tr:hover{background:#eff8f7}td:first-child{font-weight:600}a,.green{color:var(--teal)}.rust{color:var(--warm)}.viz{width:100%;min-height:120px}.ink{background:#113b4c;color:white;border:0}.ink .foot,.ink .small{color:#b8d9df}
+.insight{border-left:3px solid var(--teal);padding:13px 17px;margin-bottom:18px;background:#e5f2ee}
+summary{cursor:pointer;color:var(--teal);font-weight:600}details[open] summary{margin-bottom:14px}details h3{margin-top:20px} .move{color:#075e5a;background:white;border:1px solid #9bbdbf;padding:7px 12px;border-radius:4px;margin:6px 7px 2px 0;font-size:13px}
+@media(max-width:1080px){.pair{grid-template-columns:minmax(0,1fr)}aside{width:202px;padding:16px 9px}main{margin-left:202px}.brand{font-size:21px}}
+@media(max-width:760px){aside{position:static;width:auto;padding:13px}nav{display:flex;overflow:auto}nav button{white-space:nowrap;width:auto}nav small,aside>small{display:none}.brand{padding:1px 5px 10px}main{margin:0;padding:0 13px 35px}.panel{padding:13px}.stats{grid-template-columns:1fr 1fr}.stats strong{font-size:24px}label{max-width:100%}}
+@media print{aside,.controls,.move{display:none}main{margin:0;padding:0}.scroll{max-height:none}.panel{break-inside:avoid}}
+</style><script>@@PLOT@@</script></head>
+<body><aside><small>US Equity Strategy</small><div class="brand">Macro research <i>II</i></div><nav id="nav"></nav><small>Internal research only</small></aside>
+<main><div class="top"><div class="kicker" id="crumb"></div><span id="asof"></span></div><div id="content"></div><div class="foot">Private research · Historical replay · Contains licensed market data · No distribution</div></main>
+<template id="lit">@@LIT@@</template><template id="method">@@METHOD@@</template><template id="plan">@@PLAN@@</template>
+<script id="data" type="application/json">@@DATA@@</script><script>@@APP@@</script></body></html>

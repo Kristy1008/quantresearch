@@ -1,0 +1,40 @@
+ID,Mechanism,ZHReason
+LaborStrength,Combine hiring with hours and labor utilization. Negative claims and unemployment offset job gains. Balance both payroll windows within a single indicator.,用招聘和工时结合产能利用。初请、续请和失业率上升抵消新增岗位。两个非农窗口共享一个指标权重。
+LaborPulse,Changes in hiring and working time can turn before utilization levels. Reverse increases in claims and unemployment.,招聘和工时的变化可能早于就业水平转向。初请、续请与失业率走高记负。
+Layoffs,Distance above the claims low captures emerging distress. Continuing claims and temporary help separate short interruptions from persistent pressure.,初请偏离低点捕捉早期压力。续请与临时就业帮助区分短期扰动和持续恶化。
+Tightness,Vacancies and voluntary quits signal outside options. Broad unemployment and insured unemployment measure unused capacity.,空缺与主动离职衡量外部机会，广义及受保失业衡量闲置劳动力。
+LaborSlack,Broad and insured unemployment complement headline unemployment. Low participation can reflect demographics as well as weak demand.,广义和受保失业补充总体失业率。参与率低也可能来自人口结构。
+Wages,Compare recent wage speed and annual earnings with a slower compensation measure to expose composition risk.,短期工资速度和同比时薪与低频薪酬成本互证，警惕就业结构影响。
+Prices,Combine headline and core inflation across two baskets. Retain both because release calendars and expenditure weights differ.,合并 CPI 和 PCE 的总体及核心同比。发布时间和支出权重不同，所以保留两类。
+InflationPulse,Compare annualized three-month pace with the trailing year in each index. A positive gap can precede a move in annual inflation.,各指数三个月年化速度减同比。正差可能早于同比上升。
+InflationTurn,Second differences of annual inflation separate a speeding trend from a high but stable rate. Base effects can dominate.,同比通胀二阶差分区分加速与高位平稳，需留意基数效应。
+StickyPrices,Combine robust median and trimmed measures with sticky prices and persistence of core readings. This does not measure item-level breadth.,中位数、截尾和黏性价格结合核心通胀持续性。缺少逐项价格和权重，不能推断商品扩散度。
+Upstream,Wholesale prices and gasoline transmission can differ in speed. Gasoline can also reflect supply shocks.,批发价和汽油价格传导速度不同，汽油还可能反映供给冲击。
+Growth,Production and consumption measure current demand while payrolls and housing link it to resources and investment.,工业、消费、就业和住宅分别覆盖生产、需求、人力和投资。
+GrowthPulse,Use changes in annual growth across real volumes and payrolls to detect synchronized acceleration.,实体数量和就业的同比变化用于识别同步提速。
+GrowthTurn,Second differences can warn of a change in momentum but amplify noisy releases and revisions.,增长二阶差分有助识别动量转向，也放大噪声与修订。
+EarlyCycle,Permits and capital orders measure commitments. Hours and temporary work can adjust before headcount.,许可和资本订单反映未来承诺，工时与临时用工可能先于人数变化。
+Manufacturing,Output growth captures flows. Utilization and hours measure pressure against available capacity.,产出增速观察流量，利用率与工时观察现有产能压力。
+Capex,Core orders signal equipment demand while construction and truck sales extend coverage. Nominal spending embeds inflation.,核心资本品订单、建筑支出和卡车销量互补。名义金额也含价格因素。
+OrderBalance,New orders support future production. Rising inventory relative to sales can discourage replenishment.,订单支撑后续生产，库销比升高可能抑制补库。
+Freight,Use multiple transport modes to distinguish physical throughput from changes in product prices.,用多种运输方式的实物量减少价格波动的干扰。
+Consumption,Spending and retail show realized demand. Income ex transfers helps assess resources available to sustain it.,支出与零售衡量实际需求，扣除转移支付后的收入反映持续能力。
+SpendingPulse,Compare spending momentum with income and vehicle demand for a shift in discretionary demand.,比较消费、收入与汽车销售的变化，观察可选需求转折。
+Housing,Permits and starts capture the pipeline. Sales absorb supply while excess months of inventory point to weakness.,许可与开工跟踪供给，销售消化库存，待售月数过高意味着压力。
+HousingPulse,Changes in the pipeline capture shifts before annual housing activity has fully turned.,许可、开工和销售的增速变化可能早于整体住房周期转向。
+Squeeze,Real activity enters positively and consumer prices negatively. High values indicate growth with less inflation pressure.,活动为正，物价为负。高值表示增长相对通胀压力更强。
+CreditSupply,Reverse bank tightening and delinquency pressure alongside loan growth. Loan volumes also reflect credit demand.,贷款增长配合逆向信贷收紧和拖欠指标。贷款余额也受需求影响。
+CreditPulse,Compare changing loan growth across business household and real estate lending to detect synchronized deceleration.,对照企业、居民与房地产贷款增速的变化，观察同步放缓。
+Liquidity,Money deposits and central bank balance sheet growth describe quantity conditions. Reserve demand can shift across policy frameworks.,货币、存款和央行资产负债表增速衡量数量条件。制度变化会改变储备需求。
+LiquidityPulse,Changes across money deposits and reserves measure the direction of liquidity creation.,货币、存款和准备金增速变化描述流动性创造的方向。
+Policy,Standardized overnight rates relative to core inflation proxy policy pressure. The score has no real-rate units.,隔夜利率相对核心通胀的标准分作为政策压力代理，不可按实际利率读数解读。
+BusinessMood,National and regional surveys include different firms and publication cycles. Regional overlap can overweight manufacturing.,全国和地方调查覆盖企业和时点各异，区域调查重叠可能偏向制造业。
+SurveyGap,Subtract recent production and consumption growth from business and household sentiment to isolate optimism.,企业和家庭情绪减去近期生产与消费表现，衡量相对乐观程度。
+GrowthNews,Combine a published surprise index with signed deviations from survey expectations. Check individual coverage before interpreting breadth.,已发布指数结合实际值相对调查预期的偏差，解读前先看覆盖。GDP 意外经常因窗口过短失效。
+LaborNews,Positive payroll surprises and lower-than-expected claims or unemployment point to a stronger labor tape.,新增非农超预期以及初请和失业率低于预期，都表示就业强于市场预估。
+PriceNews,Positive news means hotter price releases relative to consensus. This direction can differ from good news for stocks.,正数表示通胀高于共识，对股票的方向要另行判断。
+BroadNews,Vendor indexes summarize different surprise universes and decay conventions. Two Bloomberg inputs can overlap.,各供应商采用不同样本及衰减方式。两项彭博输入可能重叠。
+NewsChange,Recent changes in published surprise scores separate improving news from a persistently high level.,已发布意外指数的近期变化区分边际改善和持续高位。
+NewsPersistence,Average surprise scores over 63 sessions to reduce the weight on isolated release days.,63个交易日均值降低单次发布冲击，观察连续超预期。
+Funding,Treasury yields and investment grade and high yield spreads jointly describe market financing costs.,国债利率、投资级和高收益信用利差共同描述市场融资成本。
+Rates,Changes in short and long Treasury yields and investment grade spreads summarize recent market repricing.,短长端美债与投资级利差的变化衡量市场融资成本重估。

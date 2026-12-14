@@ -1,0 +1,8 @@
+start: '1997-01-01'
+through: '2026-12-11'
+factor_start: '2010-01-01'
+first_forecast: 2016
+split: 2020
+horizons: [5,21,63]
+penalty: 1.0
+seed: 18331

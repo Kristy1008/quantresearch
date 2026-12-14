@@ -1,0 +1,8 @@
+Group,Features
+Growth,RealState RealImpulse I_Activity ActivityPC Breadth INDPRO__Growth3 ISM_M__Raw
+Labor,S_Labor I_Labor AWHMAN__Z ICSA__Growth13
+Demand,S_Consumption I_Consumption PCEC96__Growth3 S_Housing
+Costs,S_Inflation I_Inflation AHETPI__Growth3 PPIACO__Growth12
+Credit,S_Credit I_Credit
+Liquidity,S_PolicyLiquidity I_PolicyLiquidity M2SL__Growth12
+News,Citi Bloomberg BEGrowth BEInflation Industry Labor Surveys Households OwnPrice30 OwnActivity30

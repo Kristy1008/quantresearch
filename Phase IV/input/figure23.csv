@@ -1,0 +1,11 @@
+Variable,Beta,DisplayedT,Level,Contribution,LocalKey,Status
+US 10yr + IG OAS,-1.19,34.5,5.7,-6.8,Cost,Concept matched
+US economic surprises,0.89,7.8,0.3,0.3,Bloomberg,Index unspecified
+US 1yr minus Fed rate,-0.04,0.7,0.3,0.0,PolicyGap,Concept matched
+Sales growth 3–5yr CAGR,1.48,20.8,3.3,4.9,Sales3,Trailing growth proxy
+Cash flow ROI,0.76,26.8,9.0,6.8,,Unavailable
+Equity vol / rates vol,-4.80,9.6,0.2,-1.1,VolRatio,Realized yield volatility proxy
+Sales growth inflection,0.19,10.4,-1.7,-0.3,SalesTurn,Annual difference proxy
+Dividend payout,0.11,11.7,21.0,2.3,,Unavailable
+Intercept,,,,18.5,,Reference
+Implied P/E,,,,24.6,,Reference

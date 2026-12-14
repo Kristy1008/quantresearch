@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US macro research | Equity Strategy</title>
+<style>
+:root{--ink:#132f46;--text:#274459;--sub:#526b7c;--line:#dce5e8;--teal:#007b73;--gold:#aa5717;--paper:#f4f7f8}
+*{box-sizing:border-box}body{margin:0;font:15px/1.56 "Segoe UI",Arial,sans-serif;background:var(--paper);color:var(--text)}header{background:var(--ink);color:white}
+.wrap,main,nav>div{max-width:1480px;margin:auto;padding:0 4%}header .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px}
+.tag{font-weight:700;font-size:11px;letter-spacing:1.7px;text-transform:uppercase;color:var(--teal)}header .tag{color:#9be1d4}
+.brand{font:25px/1.3 Georgia,serif}.stamp{text-align:right;font-size:12px;color:#d9e7ed}
+nav{position:sticky;top:0;z-index:50;background:white;border-bottom:1px solid var(--line)}nav>div{display:flex;gap:22px;overflow-x:auto}
+button,select,input{font:inherit;color:var(--ink);background:white;border:1px solid #c6d7dc;border-radius:5px;padding:8px;max-width:100%}button{cursor:pointer}
+nav button{font-size:14px;font-weight:600;padding:14px 0;border:0;border-bottom:3px solid transparent;border-radius:0;white-space:nowrap}
+nav button.active,nav button:hover{border-color:var(--teal);color:var(--teal)}
+main{padding-top:32px;padding-bottom:70px}h1,h2,h3{margin:0;color:var(--ink)}h1{font:clamp(27px,3vw,41px)/1.17 Georgia,serif;margin:8px 0 14px;max-width:1040px}
+h2{font:24px/1.25 Georgia,serif;margin:8px 0}h3{font-size:16px}p{margin:8px 0 14px;max-width:1060px}.muted,small{font-size:13px;color:var(--sub)}.lead{font-size:17px;max-width:1050px}
+.grid,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card,.stat,.bar{background:white;border:1px solid var(--line);border-radius:9px;min-width:0;padding:20px}.stat{border-top:3px solid var(--teal);padding:15px 18px}.stat b{display:block;font:31px Georgia;color:var(--ink);margin:5px 0}
+.card.single{margin:16px 0}.plot{height:338px}.tall{height:495px}.bar{display:flex;align-items:end;flex-wrap:wrap;gap:14px;margin:18px 0;padding:14px}
+label{display:flex;flex-direction:column;gap:5px;color:var(--sub);font-size:12px;font-weight:600}select,input{font-size:14px;font-weight:400}
+.call{border-left:4px solid var(--teal);background:#e3f2ef;padding:15px 20px;margin:14px 0}.note{border-left-color:var(--gold);background:#fbf0e3}
+.scroll{max-height:435px;overflow:auto;margin-top:14px}table{width:100%;border-collapse:separate;border-spacing:0;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{padding:8px 11px;border-bottom:1px solid var(--line);white-space:nowrap}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white;z-index:1}th,th:first-child{position:sticky;top:0;background:#eaf0f2;z-index:2;cursor:pointer}th:first-child{z-index:3}
+tr:hover td{background:#eaf6f5}.down{color:#923f1e}.up{color:#006f67}.doc{white-space:pre-wrap;max-width:96ch;overflow-wrap:anywhere;line-height:1.65}.doc a,a{color:var(--teal)}.doc b{font-size:18px;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:12px}.chips label{display:inline-flex;flex-direction:row;align-items:center}details{margin-top:15px}summary{cursor:pointer;font-weight:600;color:var(--teal)}.pill{padding:3px 9px;background:#e3f2ef;border-radius:12px;color:var(--teal);font-size:12px}
+@media(max-width:880px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.brand{font-size:20px}.stamp{font-size:10px}.card{padding:12px}.bar label{max-width:100%}nav>div{gap:17px}}
+</style>
+<script>/*PLOTLY*/</script></head>
+<body><header><div class="wrap"><div><div class="tag">US Equity Strategy &nbsp; / &nbsp; Economic research</div><div class="brand">The macro release monitor</div></div><div class="stamp" id="stamp"></div></div></header>
+<nav><div id="nav"></div></nav><main id="main"></main>
+<script>
+'use strict';
+const D=/*DATA*/;
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const C=D.cfg,H=C.primary,M=D.feature_selection_results,U=D.macro_data_dictionary.filter(x=>x.Core),F=D.factor_comparison, days=D.fd;
+const latest=+days.at(-1).slice(0,4), vintage=latest-1, first=days[0], sample='Test', unique=a=>[...new Set(a)],groups=unique(U.map(r=>r.Block)).sort(),col=['#087e79','#ba5a20','#3565a2','#8e537e','#629135','#d19b19'];
+const fmt=(x,d=3)=>x==null||!isFinite(x)?'—':(+x).toLocaleString('en-US',{maximumFractionDigits:d}),pct=(x,d=1)=>x==null||!isFinite(x)?'—':(100*x).toFixed(d)+'%',avg=a=>a.length?a.reduce((p,c)=>p+c,0)/a.length:NaN;
+const get=(name,s='Test',h=H,t='Price')=>F.find(r=>r.Method==name&&r.Horizon==h&&r.Sample==s&&r.Target==t)||{};
+const paths=['Briefing','Signals','Equity links','Selection','Release calendar','Factors','Benchmarks','Sensitivity','Attribution','Methods'];
+$('stamp').innerHTML='INTERNAL RESEARCH &nbsp; · &nbsp; OFFLINE<br>Through '+C.as_of+' &nbsp; / &nbsp; '+esc(C.target);
+$('nav').innerHTML=paths.map((n,i)=>'<button onclick="go('+i+')">'+n+'</button>').join('');
+function title(t,h,p){return '<div class="tag">'+t+'</div><h1>'+h+'</h1><p class="lead">'+p+'</p>'}
+function card(h,body='',sub=''){return '<section class="card"><h3>'+h+'</h3><div class="muted">'+sub+'</div>'+body+'</section>'}
+function plot(id,h,sub='',tall=false){return card(h,'<div class="plot '+(tall?'tall':'')+'" id="'+id+'"></div>',sub)}
+const grid=(...s)=>'<div class="grid">'+s.join('')+'</div>',wrap=s=>'<div class="single card">'+s+'</div>',bar=(...s)=>'<div class="bar">'+s.join('')+'</div>',call=(s,n=false)=>'<div class="call '+(n?'note':'')+'">'+s+'</div>';
+const stats=(...a)=>'<div class="stats">'+a.map(([t,v,s])=>'<div class="stat"><div class="tag">'+t+'</div><b>'+v+'</b><small>'+s+'</small></div>').join('')+'</div>';
+const sel=(id,t,list,value)=>'<label>'+t+'<select id="'+id+'">'+opts(list,value)+'</select></label>';
+function opts(list,value){return list.map(r=>{let [k,v]=Array.isArray(r)?r:[r,r];return '<option value="'+esc(k)+'" '+(k==value?'selected':'')+'>'+esc(v)+'</option>'}).join('')}
+function bind(ids,fn){ids.split(' ').forEach(id=>$(id).onchange=fn);fn()}
+function line(x,y,name,i=0,extra={}){return {type:'scatter',mode:'lines',name,x,y,line:{color:col[i%6],width:1.7},...extra}}
+function bars(x,y,name,i=0){return {type:'bar',x,y,name,marker:{color:col[i%6]}}}
+function draw(id,traces,layout={}){
+const axis={gridcolor:'#e8eef1',zerolinecolor:'#a2b9c0',automargin:true};
+Plotly.react($(id),traces,{font:{family:'Segoe UI,Arial',size:11,color:'#40596d'},margin:{l:48,r:20,b:46,t:18},hovermode:'closest',legend:{orientation:'h',y:-.20},colorway:col,showlegend:traces.length>1,xaxis:axis,yaxis:axis,...layout},{responsive:true,displaylogo:false,modeBarButtonsToRemove:['lasso2d','select2d']})}
+function heat(id,x,y,z,l=1){draw(id,[{type:'heatmap',x,y,z,zmin:-l,zmax:l,colorscale:[[0,'#a44622'],[.5,'#f6f7f5'],[1,'#007b73']],colorbar:{thickness:10},hoverongaps:false}],{xaxis:{type:'category',automargin:true},yaxis:{type:'category',automargin:true}})}
+function expand(k,src=D.features,n=D.dates.length){if(!src[k])return Array(n).fill(null);let [ix,v]=src[k],j=0;
+return Array.from({length:n},(_,i)=>{if(ix[j+1]===i)j++;return v[j]})}
+const factor=k=>expand(k,D.factors,days.length),element=(id,html)=>$(id).innerHTML=html;
+function table(id,rows,keys=null,limit=2000){
+if(!rows.length){element(id,'<p>No matching observations.</p>');return}
+keys=keys||Object.keys(rows[0]);let order=1,copy=rows.slice();
+function render(){element(id,'<div class="scroll"><table><thead><tr>'+keys.map(k=>'<th>'+esc(k)+' ↕</th>').join('')+'</tr></thead><tbody>'+copy.slice(0,limit).map(r=>'<tr>'+keys.map(k=>{let x=r[k];return '<td class="'+(typeof x==='number'&&x<0?'down':'')+'">'+(x==null?'—':typeof x==='number'?(k=='Origin'||k=='Period'||k=='Vintage'||k=='From'||k=='To'?x:fmt(x,5)):esc(x))+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div><small>'+rows.length+' rows · Sort with column headers. Returns, shares and R² are decimals.</small>');
+$(id).querySelectorAll('th').forEach((th,i)=>th.onclick=()=>{let k=keys[i];order=-order;copy.sort((a,b)=>a[k]==null?1:b[k]==null?-1:order*(a[k]>b[k]?1:a[k]<b[k]?-1:0));render()})}render()}
+const div=id=>'<div id="'+id+'"></div>';
+function go(i){document.querySelectorAll('nav button').forEach((el,j)=>el.className=i===j?'active':'');window.scrollTo(0,0);[brief,signals,equity,selection,calendar,factors,bench,sense,attribution,methods][i]()}
+function brief(){
+const bc=D.bbcheck.find(r=>r.Sample==='Test'&&r.Method==='Daily EW');const a=get('EW groups'),b=get('EW month end'),p=get('Group PCA'),both=get('EW both'),d=D.flow[0],s=D.factor_sensitivity.find(x=>x.Experiment=='Annual refit'&&x.From==vintage-1&&x.Group=='Global'&&x.PC==1)||{};
+let screen=M.filter(r=>r.Role=='State'&&r.Selected&&r.TestIncrement>0&&r.ValidationIncrement>0).sort((a,b)=>b.TestIncrement-a.TestIncrement);
+let econ=M.filter(r=>r.Role=='State'&&r.Selected).sort((a,b)=>b.GDPnow-a.GDPnow);
+let pa=D.factor_count.find(x=>x.Group=='Global'&&x.K==1&&x.Vintage==vintage);
+element('main',title('01 &nbsp; / &nbsp; Investment research brief','Frequent releases, weak evidence for market timing',
+'Track '+groups.length+' economic groups with equal weights and show momentum separately. The '+H+'-session group model reduced forecast error overall, but its test R² fell to '+pct(D.later?.find(r=>r.Horizon===H&&r.Target==='Price'&&r.Method==='EW groups')?.R2,2)+' from 2022 onward.')+
+stats(['Indicators',U.length,M.length.toLocaleString()+' candidates · no equity inputs'],['New observations',pct(d.NewShare),'Of sessions since '+C.validation],['Material update',pct(d.Meaningful),'At least '+C.meaningful+' SD on one group'],['Test R²',pct(a.R2,2),H+' sessions · equal-weight groups'])+
+grid(plot('h1','Forecast evidence by horizon','Equal-weight groups against the expanding historical mean · OOS R²'),plot('h2','When the information set changes','Share of sessions by source and effect · all evaluation years'))+
+call('<b>Decision.</b> Treat the factors as economic context. For '+H+' sessions, the group forecast has '+pct(a.R2,2)+' test R² versus '+pct(b.R2,2)+' for month-end snapshots, '+pct(p.R2,2)+' for within-group PCA and '+pct(both.R2,2)+' when momentum is added to group averages. The full test has '+a.NonOverlap+' disjoint starts and a two-sided loss-test p-value of '+fmt(a.P)+'.')+
+grid(plot('current','Current conditions and change','Latest close · separate standardized readings · positive inflation means more price pressure'),card('How to read the dashboard',div('reading')))+
+grid(card('Which indicators deserve attention?','<p>'+econ.slice(0,3).map(x=>esc(x.Feature)+' ('+fmt(x.GDPnow,2)+')').join(', ')+' have positive rank associations with same-quarter first-estimate GDP. This is descriptive.</p><p>'+screen.slice(0,3).map(x=>esc(x.Feature)).join(', ')+' improved the group forecast individually in both samples. These are exploratory leads. '+M.filter(x=>x.ScreenQ<.1).length+' primary correlation tests pass 10% FDR.</p>'),
+card('How much complexity is justified?','<p>Start with annual growth for trending indexes, levels for rates and short averages for noisy flows. The broad default scored '+pct(get('EW broad','Validation').R2)+' in validation and '+pct(get('EW broad').R2)+' in test. Screening gains are inconsistent.</p><p>The latest circular-shift test supports '+pa?.ParallelK+' global PCs for description. Re-estimating PC1 changes a common history by '+fmt(s.MAD)+' SD on average. Test sensitivity to the pandemic before interpreting scores.</p>'))+
+call('<b>Date audit.</b> Each vintage enters at the next close. Of '+fmt(U.reduce((a,r)=>a+r.FirstPrints,0),0)+' core first observations, '+fmt(U.reduce((a,r)=>a+r.ConfirmedDates,0),0)+' have an explicit or corroborated publication date. Other records use ALFRED availability. '+(bc?'A separate '+bc.Tickers+'-indicator Bloomberg panel uses only paired ACTUAL_RELEASE and ECO_RELEASE_DT. Its daily group test R² was '+pct(bc.R2,2)+'. Coverage and definitions differ.':'')+' These are retrospective simulations.',true)+
+wrap('<h3>中文摘要</h3><p>建议按经济类别等权汇总，并把经济状态与动量分开展示。错峰发布使 '+pct(d.NewShare)+' 的交易日有新观测，但只有 '+pct(d.Meaningful)+' 的交易日至少有一个类别变动达到阈值。'+H+' 个交易日的测试期样本外 R² 为 '+pct(a.R2,2)+'，月末更新为 '+pct(b.R2,2)+'。独立窗口很少，尚不足以支持稳定择时。PCA 可辅助分析共同变化，权重对特殊时期较敏感。</p>'));
+const state=groups.map(g=>factor('EW_'+g).at(-1)),moment=groups.map(g=>factor('Impulse_EW_'+g).at(-1));
+draw('current',[bars(groups,state,'State'),bars(groups,moment,'Impulse',1)],{xaxis:{automargin:true,tickangle:-25},legend:{orientation:'h',y:1.2}});
+const hi=state.indexOf(Math.max(...state)),lo=state.indexOf(Math.min(...state));
+let cl=D.claims.filter(x=>x.Period==='Ex 2020–21'),raw=cl.find(x=>x.Feature==='ICSA__Raw'),ma=cl.find(x=>x.Feature==='ICSA__MA4');
+element('reading','<p>At '+days.at(-1)+', '+esc(groups[hi])+' was highest ('+fmt(state[hi],2)+' SD) and '+esc(groups[lo])+' lowest ('+fmt(state[lo],2)+' SD). The latter had an impulse of '+fmt(moment[lo],2)+' SD. Each axis is relative to its own training history.</p>'+(ma&&raw?'<p>Outside 2020–21, a four-week average reduced weekly claims roughness from '+fmt(raw.Roughness)+' to '+fmt(ma.Roughness)+' with 1.5 weeks of mean delay. Longer averages smooth further and react later. Open Signals to compare them.</p>':'')+'<p>Keep the '+H+'-session horizon fixed. At '+C.horizons.at(-1)+' sessions only '+get('EW groups','Test',C.horizons.at(-1)).NonOverlap+' disjoint starts remain.</p>');
+draw('h1',['Validation','Test'].map((s,i)=>bars(C.horizons.map(h=>h+'d'),C.horizons.map(h=>get('EW groups',s,h).R2),s,i)),{yaxis:{tickformat:'.0%'}});
+draw('h2',[bars(['Any','Ex daily','Monthly','Selected','Material'],[d.NewShare,d.NoDaily,d.MonthlyOnly,d.ActiveShare,d.Meaningful],'Session share')],{yaxis:{tickformat:'.0%'}})}
+let chosen=U.find(r=>r.Series=='ICSA')?.Series||U[0].Series,kind='Raw';
+function pick(){return [sel('cat','Category',groups,U.find(r=>r.Series===chosen).Block),sel('series','Indicator',[]),sel('kind','Feature & native window',[])]}
+function picker(run){function indicators(){let a=U.filter(r=>r.Block===$('cat').value);element('series',opts(a.map(r=>[r.Series,r.Series+' · '+r.Name]),chosen));features()}
+function features(){chosen=$('series').value;element('kind',opts(M.filter(r=>r.Series===chosen).map(r=>r.Kind),kind));feature()}
+function feature(){kind=$('kind').value;run()}
+$('cat').onchange=indicators;$('series').onchange=features;$('kind').onchange=feature;indicators()}
+const selected=()=>M.find(r=>r.Series===chosen&&r.Kind===kind);
+function signals(){
+element('main',title('02 &nbsp; / &nbsp; Indicator explorer','From a release to a signal','Each step starts on the next exchange session. Select additional lines in the same unit. Hover over the chart for values, or drag to zoom.')+
+bar(...pick(),'<label>From<input id="from" type="date" value="2022-01-01"></label>','<label>Through<input id="to" type="date" value="'+C.as_of+'"></label>')+
+wrap(div('detail')+'<div class="chips" id="over"></div><div id="curve" class="plot tall"></div>')+grid(card('Calculation and interpretation',div('formula')),card('Recent release history',div('events'),'Archive availability → first effective close'))+wrap('<h3>Initial claims smoothing experiment</h3><p>Roughness divides the standard deviation of weekly changes by that of weekly levels. Lag is the mean age of inputs in weeks. The exclusion applies to noise only.</p>'+div('claim')));
+picker(()=>{const f=selected(),meta=U.find(r=>r.Series===chosen);
+element('detail','<h2>'+esc(meta.Name)+'</h2><p>'+esc(meta.Meaning)+' · '+esc(meta.Source)+' · '+f.Frequency+' · '+esc(f.Unit)+'</p>');
+element('over',M.filter(x=>x.Series===chosen&&x.Unit==f.Unit&&x.Kind!==kind).map(x=>'<label><input type="checkbox" value="'+esc(x.Kind)+'" '+(chosen==='ICSA'&&['MA4','MA8','MA13','Raw'].includes(x.Kind)?'checked':'')+'>'+x.Kind+'</label>').join(''));
+function render(){const a=[kind,...Array.from($('over').querySelectorAll(':checked')).map(e=>e.value)],ix=D.dates.findIndex(d=>d>=$('from').value),last=D.dates.findLastIndex(d=>d<=$('to').value);
+if(ix<0||last<ix)return;const x=D.dates.slice(ix,last+1);
+draw('curve',a.map((k,i)=>line(x,expand(chosen+'__'+k).slice(ix,last+1),k,i,{line:{shape:'hv',width:1.6,color:col[i%6]}})),{hovermode:'x unified',yaxis:{title:{text:f.Unit},automargin:true}});
+const v=expand(f.Feature)[last];element('formula','<p class="pill">'+esc(f.Formula)+'</p><p>'+esc(f.Intuition)+'. '+esc(f.Limitation)+'.</p><p>At '+D.dates[last]+', the raw reading was '+fmt(expand(chosen+'__Raw')[last],5)+'. The selected feature measured <b>'+fmt(v,5)+' '+esc(f.Unit)+'</b>.</p><small>x[t] denotes the latest native observation then known. Brackets include both endpoints. A dash means missing or stale.</small>');
+table('events',D.log.filter(r=>r.Series==chosen&&r.Effective&&r.Effective.slice(0,10)<=D.dates[last]).slice(-30).reverse().map(r=>({Period:r.LatestPeriod.slice(0,10),Available:r.Available.slice(0,10),Effective:r.Effective.slice(0,10),New:r.NewPeriods,Edits:r.OldEdits,Repeat:r.Unchanged,DateBasis:r.DateBasis})))}
+$('over').onchange=render;bind('from to',render)});table('claim',D.claims);if(D.claims_example.length)$('claim').insertAdjacentHTML('afterbegin','<p>At '+C.as_of+', the four latest known weekly values give ('+D.claims_example.map(x=>fmt(x,0)).join(' + ')+') / 4 = <b>'+fmt(avg(D.claims_example),0)+'</b>.</p>')}
+function corr(x,y){let a=avg(x),b=avg(y),xy=0,xx=0,yy=0;for(let i=0;i<x.length;i++){let u=x[i]-a,v=y[i]-b;xy+=u*v;xx+=u*u;yy+=v*v}return xy/Math.sqrt(xx*yy)}
+function rank(a){let z=a.map((v,i)=>[v,i]).sort((u,v)=>u[0]-v[0]),r=[];for(let i=0,j;i<z.length;i=j){j=i+1;while(j<z.length&&z[j][0]===z[i][0])j++;for(let k=i;k<j;k++)r[z[k][1]]=(i+j-1)/2}return r}
+function equity(){
+element('main',title('03 &nbsp; / &nbsp; Conditional returns','What followed this reading?','Plots are descriptive within the selected period. Only the forecast loss statistics come from refitted, purged predictions. The end of validation excludes labels crossing into test.')+
+bar(...pick(),sel('h','Trading sessions',C.horizons,H),sel('part','Period',['Validation','Test','Both'],'Test'))+div('linkstats')+
+grid(plot('xy','Reading and forward price return','Left axis in feature units · right axis in percent'),plot('sc','Conditional relationship','In-period least squares fit'))+
+grid(plot('roll','Rolling Pearson correlation','Trailing 252 matched sessions · forward labels'),plot('lag','Lead and lag profile','Positive shift uses a later return start. Negative shifts are descriptive only.'))+
+grid(plot('box','Return distributions by feature quintile','Midranks preserve ties · low to high'),card('Distribution and validation',div('dist')))+wrap(div('periods')));
+function render(){let f=selected(),h=+$('h').value,part=$('part').value,[dd,rr]=D.returns[h],z=expand(f.Feature),pos=new Map(D.dates.map((v,i)=>[v,i]));
+let t=[],x=[],y=[];dd.forEach((d,i)=>{let v=z[pos.get(d)];if(v!=null&&(part==='Both'||(+d.slice(0,4)>=C.test)===(part==='Test'))){t.push(d);x.push(v);y.push(rr[i])}});
+let o=D.feature_oos.filter(r=>r.Feature==f.Feature&&r.Horizon===h),p=o.find(r=>r.Sample===part);
+element('linkstats',stats(['Observations',x.length,'Overlapping origins'],['Pearson',fmt(corr(x,y)),'Linear association'],['Spearman',fmt(corr(rank(x),rank(y))),'Rank association'],['Solo OOS R²',pct(p?.R2,2),'Annual ridge · eligible dates']));
+if(x.length<5){element('dist','Insufficient paired data');return}
+draw('xy',[line(t,x,kind),line(t,y,'Return',1,{yaxis:'y2'})],{yaxis2:{overlaying:'y',side:'right',tickformat:'.0%',automargin:true,showgrid:false}});
+let mean=avg(x),mu=avg(y),s=x.reduce((a,b,i)=>a+(b-mean)*(y[i]-mu),0)/x.reduce((a,b)=>a+(b-mean)**2,0),r=[Math.min(...x),Math.max(...x)];
+draw('sc',[{type:'scatter',mode:'markers',x,y,text:t,marker:{size:4,color:'#087e79',opacity:.35},name:'Sessions'},line(r,r.map(k=>mu+s*(k-mean)),'OLS',1)],{yaxis:{tickformat:'.0%'}});
+draw('roll',[line(t,t.map((d,i)=>i<251?null:corr(x.slice(i-251,i+1),y.slice(i-251,i+1))),'Rolling r')]);
+let L=[-126,-63,-21,-5,0,5,21,63,126];let ym=new Map(dd.map((v,i)=>[v,rr[i]]));
+draw('lag',[bars(L.map(k=>k+'d'),L.map(k=>{let a=[],b=[];t.forEach((d,i)=>{let next=D.dates[pos.get(d)+k];if(next>=t[0]&&next<=t.at(-1)&&ym.has(next)){a.push(x[i]);b.push(ym.get(next))}});return corr(a,b)}),'r')]);
+let q=rank(x).map(a=>Math.floor(5*a/x.length)),bins=[0,1,2,3,4].map(i=>y.filter((_,j)=>q[j]===i));
+draw('box',bins.map((b,i)=>({type:'box',y:b,name:'Q'+(i+1),boxpoints:false})),{yaxis:{tickformat:'.0%'},showlegend:false});
+table('dist',bins.map((b,i)=>({Quintile:i+1,N:b.length,Mean:avg(b),Positive:b.filter(v=>v>0).length/b.length})));
+element('periods','<h3>Incremental forecast evidence</h3><p>Increment is the fractional squared-error improvement from adding one predictor to the equal-weight group model. Effective sample sizes can differ across features.</p>'+div('oo'));table('oo',o)}
+$('h').onchange=render;$('part').onchange=render;picker(render)}
+function selection(){
+let n=M.filter(x=>x.Selected&&x.Role==='State').length;
+element('main',title('04 &nbsp; / &nbsp; Selection','Which transformations earned a place?','The latest fit uses data through '+vintage+'. Economic peers guide selection. Test statistics below never feed the choice. Sort any column to see the alternatives.')+
+stats(['Candidates',M.length,'All representations'],['Coverage gate',M.filter(r=>r.Eligible).length,'Includes diagnostics'],['State votes',n,'One per retained series'],['Impulse votes',M.filter(r=>r.Selected&&r.Role==='Impulse').length,'Separate from state'])+
+bar(sel('b','Group',['All',...groups]),sel('s','Indicator',['All',...U.map(r=>r.Series).sort()]),sel('fm','Family',['All',...unique(M.map(r=>r.Family))]),sel('decision','Status',['All','Included','Excluded']),'<label>Find<input type="search" id="q" placeholder="Feature or reason"></label>')+
+wrap(div('rows'))+grid(plot('corr','State redundancy','Latest training sample · unadjusted economic signs',true),plot('hist','Selection stability','Share of refits retaining each feature · first 22 filtered entries',true))+
+wrap('<h3>Potential duplicates</h3><p>Exclusive measures the fraction of first-release dates unique to the candidate versus its peer. Removal requires |r| above 0.92, less than 20% exclusive dates, at least 20 dates and the same group.</p>'+div('pairs')));
+function run(){let filter=(k,id)=>$(id).value==='All'||k===$(id).value;
+let a=M.filter(r=>filter(r.Block,'b')&&filter(r.Series,'s')&&filter(r.Family,'fm')&&filter(r.Selected?'Included':'Excluded','decision')&&(r.Feature+' '+r.Reason).toLowerCase().includes($('q').value.toLowerCase()));
+table('rows',a,['Feature','Selected','Reason','Role','PickRate','SinceEligible','PeerR','RecentCoverage','WithinPeer','WithinR','CrossPeer','CrossR','GDPnow','GDPnext','ValidationR2','TestR2','TestIncrement','ScreenQ','Roughness','MedianLagDays','RevisedShare','Missing','TestN']);
+let list=D.correlations.filter(r=>filter(M.find(v=>v.Feature===r.Feature).Block,'b')).map(r=>r.Feature);
+heat('corr',list.map(x=>x.split('__')[0]),list.map(x=>x.split('__')[0]),D.correlations.filter(r=>list.includes(r.Feature)).map(r=>list.map(c=>r[c])));
+draw('hist',[{type:'bar',orientation:'h',y:a.slice(0,22).map(r=>r.Feature),x:a.slice(0,22).map(r=>r.PickRate),marker:{color:col[0]}}],{xaxis:{range:[0,1],tickformat:'.0%'},yaxis:{automargin:true}});
+table('pairs',D.pairs.filter(r=>filter(r.Series,'s')||filter(r.Peer,'s')).sort((a,b)=>b.Remove-a.Remove||Math.abs(b.R)-Math.abs(a.R)))}
+$('q').oninput=run; bind('b s fm decision',run)}
+function calendar(){
+const d=D.flow[0],years=unique(days.map(x=>x.slice(0,4)));
+element('main',title('05 &nbsp; / &nbsp; Information flow','Which sessions changed the picture?','A release is one indicator and availability date with a new native period. Simultaneous indicators can share an agency announcement. Old edits include withdrawals. The calendar below uses the next effective trading session.')+
+stats(['New per day',fmt(d.PerDay,2),fmt(d.PerWeek,1)+' weekly · '+fmt(d.PerMonth,1)+' monthly'],['Monthly alone',pct(d.MonthlyOnly),'Sessions with a monthly print'],['Typical gap',fmt(d.MedianGap)+' sessions','Mean '+fmt(d.AvgGap,1)+' · 90th percentile '+d.P90Gap],['Persistence',fmt(d.Persistence,4),'Lag-one global EW correlation'])+
+bar(sel('year','Calendar year',years,latest),sel('measure','Color by',['Events','Active','M','W','D','Q','Unchanged','OldEdits','MaxNews']))+
+wrap('<h3>Arrival intensity</h3><p class="muted">Week of year across columns · click a cell for the releases. White gaps are non-sessions.</p><div class="plot" id="cal" style="height:230px"></div>'+div('day'))+
+grid(plot('cnt','Daily composition','Indicator arrivals by native frequency'),plot('hold','Continuous versus month end','Balanced global EW · training SD'))+
+grid(plot('movement','Shares of absolute new-release contributions','Equal-weight group factors, full period · excludes old edits'),plot('signal','Largest group update','Absolute release plus revision · excludes availability and annual resets'))+
+wrap(div('summary')));table('summary',D.flow);
+draw('movement',[bars(['Daily','Weekly','Monthly','Quarterly'],['D','W','M','Q'].map(k=>d['Contribution_'+k]),'Movement')],{yaxis:{tickformat:'.0%'}});
+function run(){let year=$('year').value,key=$('measure').value,ix=days.map((d,i)=>d.startsWith(year)?i:-1).filter(i=>i>=0),x=ix.map(i=>days[i]),v=ix.map(i=>D.arrivals[i]),z=Array.from({length:5},()=>Array(54).fill(null)),txt=z.map(a=>a.slice());
+let jan=Date.parse(year+'-01-01'),offset=(new Date(jan).getUTCDay()+6)%7;
+x.forEach((t,i)=>{let dd=(Date.parse(t)-jan)/86400000+offset,j=Math.floor(dd/7);z[dd%7][j]=v[i][key];txt[dd%7][j]=t});
+draw('cal',[{type:'heatmap',z,text:txt,hovertemplate:'%{text} · %{z}<extra></extra>',y:['Mon','Tue','Wed','Thu','Fri'],x:Array.from({length:54},(_,i)=>i+1),xgap:2,ygap:2,colorscale:[[0,'#eff3f3'],[.55,'#53b7ac'],[1,'#123f56']],hoverongaps:false}],{yaxis:{autorange:'reversed'}});
+function detail(t){let rows=D.log.filter(r=>r.Effective?.startsWith(t)&&U.some(s=>s.Series===r.Series));element('day','<b>'+t+'</b>'+div('dayrows'));table('dayrows',rows.map(r=>({Series:r.Series,Published:r.Available.slice(0,10),Latest:r.LatestPeriod.slice(0,10),New:r.NewPeriods,OldEdits:r.OldEdits,Unchanged:r.Unchanged,DateBasis:r.DateBasis})))}
+$('cal').removeAllListeners('plotly_click');$('cal').on('plotly_click',e=>detail(e.points[0].text));detail(x.at(-1));
+draw('cnt',['M','W','D','Q'].map((k,i)=>bars(x,v.map(a=>a[k]),k,i)),{barmode:'stack'});
+draw('hold',['EW_Global','Frozen'].map((k,i)=>line(x,v.map(a=>a[k]),k,i)));
+draw('signal',[bars(x,v.map(a=>a.MaxNews),'Update'),line(x,x.map(()=>C.meaningful),'Threshold',1)])}
+bind('year measure',run)}
+function factors(){
+let vintages=unique(D.factor_count.map(r=>r.Vintage));
+element('main',title('06 &nbsp; / &nbsp; Factor lab','Common variation versus economic meaning','Loadings use training snapshots through the selected year. Signal histories below are the successive annual fits. A change in PC ordering can alter the economic interpretation.')+
+bar(sel('g','Group',['Global',...groups]),sel('v','Through December',vintages,vintage),sel('pc','Component',[1,2,3]),sel('view','Signal',['State','Impulse']))+div('pcstats')+
+grid(plot('scree','Variance by component','Bars show marginal shares · line shows cumulative shares'),plot('parallel','Persistence-aware parallel analysis','Eigenvalues and 95th percentile of independently shifted columns'))+
+grid(plot('exposure','Signed effective weights','SD exposure to raw economic direction · 15 largest',true),plot('load','Component structure','Loadings after economic orientation · leading features',true))+
+wrap('<h3>Live-vintage readings</h3><div class="plot" id="paths"></div>'+div('interp'))+
+wrap('<h3>Component diagnostics</h3>'+div('components')));
+function run(){let g=$('g').value,k=+$('pc').value,t=+$('v').value,pre=$('view').value==='State'?'':'Impulse_',d=D.factor_count.filter(r=>r.Group===g&&r.Vintage===t),w=D.weights.filter(r=>r.Group===g&&r.Vintage===t),top=w.filter(r=>r.PC===k).sort((a,b)=>b.AbsShare-a.AbsShare).slice(0,15);
+if(!d.length){element('pcstats',call('This group was not yet eligible.',true));['scree','parallel','exposure','load','paths'].forEach(id=>Plotly.purge(id));table('components',[]);return}
+element('pcstats',stats(['State inputs',d.length,'Screened representatives'],['Parallel K',d[0].ParallelK,'Consecutive above null'],['Elbow',d[0].Elbow,'Maximum second difference'],['PC'+k+' share',pct(d[k-1]?.Share),'State loadings above history']));
+let x=d.map(r=>r.K);
+draw('scree',[bars(x,d.map(r=>r.Share),'Share'),line(x,d.map(r=>r.Cumulative),'Cumulative',1)],{yaxis:{tickformat:'.0%'}});
+draw('parallel',[line(x,d.map(r=>r.Eigen),'Observed'),line(x,d.map(r=>r.Null95),'Null 95%',1)]);
+draw('exposure',[{type:'bar',orientation:'h',y:top.map(r=>r.Feature),x:top.map(r=>r.WeightSD),marker:{color:top.map(r=>r.WeightSD>0?col[0]:col[1])}}],{yaxis:{automargin:true,autorange:'reversed'}});
+let pcs=[1,2,3].slice(0,d.length);heat('load',pcs.map(k=>'PC'+k),top.map(r=>r.Feature),top.map(r=>pcs.map(j=>w.find(v=>v.Feature===r.Feature&&v.PC===j)?.Loading)),.65);
+draw('paths',[pre+'EW_'+g,pre+'PC'+k+'_'+g].map((n,i)=>line(days,factor(n),n,i)));
+element('interp','<p>PC'+k+' state at this vintage is most exposed to '+top.slice(0,4).map(t=>esc(t.Feature)+' ('+fmt(t.WeightSD,2)+')').join(', ')+'. '+(pre?'The time series displays separate impulse fits. The loading and count diagnostics describe states.':'')+'</p>');table('components',d)}
+bind('g v pc view',run)}
+function bench(){
+element('main',title('07 &nbsp; / &nbsp; Forecast lab','Does the method improve on the mean?','Positive out-of-sample R² means lower squared error. Validation and test are separate annual walk-forward simulations. Conditional on the selected target, comparisons use common origins.')+
+bar(sel('sample','Period',['Validation','Test'],'Test'),sel('target','Index',['Price','Total']),sel('h','Sessions',C.horizons,H),sel('method','Highlight',unique(F.map(r=>r.Method)),'EW groups'))+div('bs')+
+grid(plot('race','Model comparison','OOS R² · dimensions differ across specifications',true),plot('ann','Return relevance by forecast year','Each year contains strongly overlapping labels',true))+
+wrap('<h3>Matched forecast losses</h3>'+div('scores'))+wrap('<h3>Increment over a specified alternative</h3>'+div('paired'))+
+wrap('<h3>First GDP release as a separate outcome</h3><p>Lead 0 estimates the quarter just ending. Lead 1 forecasts the following quarter. Errors are in annualized percentage points. These last-session snapshots make the month-end and daily models identical for GDP.</p>'+div('econ'))+
+wrap('<h3>Bloomberg release-date robustness</h3><p>Only ACTUAL_RELEASE values with historical ECO_RELEASE_DT. No subsequent revision is backfilled. Indicator composition and units differ from the broad run. NewShare uses matured forecast origins.</p>'+div('bbcheck'))+
+wrap('<h3>Stress check from 2022 onward</h3>'+div('later')));
+function run(){let s=$('sample').value,t=$('target').value,m=$('method').value;
+$('h').disabled=t==='Total';if(t==='Total')$('h').value=H;let h=+$('h').value;
+let a=F.filter(r=>r.Target==t&&r.Sample===s&&r.Horizon===h),b=get(m,s,h,t),an=D.annual.filter(r=>r.Target===t&&r.Sample===s&&r.Horizon===h&&r.Method===m);
+element('bs',stats(['Forecasts',b.N,b.NonOverlap+' disjoint starts'],['R²',pct(b.R2,2),'Stride '+pct(b.StrideR2,2)],['RMSE',pct(b.RMSE,2),'MAE '+pct(b.MAE,2)],['HAC p',fmt(b.P),'BH q '+fmt(b.Q)]));
+draw('race',[{type:'bar',orientation:'h',x:a.map(r=>r.R2),y:a.map(r=>r.Method),marker:{color:a.map(r=>r.Method==m?col[1]:col[0])}}],{xaxis:{tickformat:'.0%'},yaxis:{automargin:true,autorange:'reversed'}});
+draw('ann',[bars(an.map(r=>r.Period),an.map(r=>r.R2),m)],{yaxis:{tickformat:'.0%'}});
+table('scores',a,['Method','R2','StrideR2','RMSE','MAE','LossGain','HAC_SE','P','Q','N','NonOverlap']);
+table('paired',t==='Price'?D.paired.filter(r=>r.Sample===s&&r.Horizon===h):[]);table('econ',D.economic.filter(r=>r.Sample===s));
+table('bbcheck',D.bbcheck.filter(r=>r.Sample===s));table('later',(D.later||[]).filter(r=>r.Horizon===h&&r.Target===t))}
+bind('sample target h method',run)}
+function sense(){
+element('main',title('08 &nbsp; / &nbsp; Retrospective only','How much can the same history move?','Each row compares two fits on identical as-known feature values. Later fits never enter historical forecasts. PC matching allows both sign changes and order swaps within the leading three.')+
+bar(sel('g','Group',['Global',...groups]),sel('component','Reading',[[1,'PC1'],[0,'Equal weight']]),sel('case','History',['Annual refit','Fixed history']))+
+div('ss')+wrap('<h3>Re-estimation minus original · standard deviation units</h3><div class="plot" id="map"></div>')+
+grid(plot('ac','Loading and weight stability','Cosines of aligned vectors · effective weights for EW'),plot('wc','Effective weights at consecutive year ends','Largest absolute original exposures · raw economic direction'))+
+wrap('<h3>Consecutive fit diagnostics</h3>'+div('st'))+
+wrap('<h3>Global sensitivity experiments</h3><p>LastA and LastB score the same final historical month. The weights-only row freezes preprocessing. Removal rows are sorted by mean absolute difference.</p>'+div('rob')));
+function run(){let g=$('g').value,pc=+$('component').value,ca=$('case').value;
+let d=D.factor_sensitivity.filter(r=>r.Group==g&&r.PC===pc&&r.Experiment===ca).sort((x,y)=>x.To-y.To);
+let a=d.at(-1)||{},rev=D.revisions.filter(r=>r.Group==g&&r.PC===pc&&r.Experiment===ca);
+let x=unique(rev.map(r=>r.Date.slice(0,7))).sort(),years=unique(rev.map(r=>r.To)).sort(),lookup=new Map(rev.map(r=>[r.To+'_'+r.Date.slice(0,7),r.Delta]));
+element('ss',stats(['Common date',a.From||'—','December close'],['Original',fmt(a.LastA),'Through '+a.From],['Refit',fmt(a.LastB),'Through '+a.To],['Mean |Δ|',fmt(a.MAD),'Sign changes '+pct(a.SignFlip)]));
+heat('map',x,years.map(String),years.map(y=>x.map(d=>lookup.get(y+'_'+d)??null)),Math.max(.25,...rev.map(r=>Math.abs(r.Delta))));
+draw('ac',['WeightCos','LoadingCos'].map((k,i)=>line(d.map(r=>r.To),d.map(r=>r[k]),k,i)));
+let w=D.weights.filter(r=>r.Group===g&&r.PC===pc&&r.Vintage===a.From).sort((a,b)=>b.AbsShare-a.AbsShare).slice(0,10);
+let ww=D.weights.filter(r=>r.Group===g&&r.PC===a.Matched&&r.Vintage===a.To);
+let match=w.map(r=>ww.find(v=>v.Feature===r.Feature)?.WeightSD||0);
+let sign=pc&&D.weights.filter(r=>r.Group===g&&r.PC===pc&&r.Vintage===a.From).reduce((v,r)=>v+r.Loading*(ww.find(s=>s.Feature===r.Feature)?.Loading||0),0)<0?-1:1;
+draw('wc',[bars(w.map(r=>r.Feature),w.map(r=>r.WeightSD),String(a.From)),bars(w.map(r=>r.Feature),match.map(v=>v*sign),String(a.To),1)]);
+table('st',d.slice().reverse());table('rob',D.factor_sensitivity.filter(r=>r.Group==='Global'&&r.PC===pc&&!['Annual refit','Fixed history'].includes(r.Experiment)).sort((a,b)=>a.Experiment.startsWith('Remove')-b.Experiment.startsWith('Remove')||b.MAD-a.MAD))}
+$('g').onchange=()=>{if($('g').value!=='Global')$('case').value='Annual refit';$('case').disabled=$('g').value!=='Global';run()};bind('component case',run)}
+function attribution(){
+element('main',title('09 &nbsp; / &nbsp; Reconciliation','What changed the reading?','Daily changes in state factors split into fresh releases, historical edits, availability, mixed events, rescaling and the remainder of the annual refit. The selector lists nonzero changes only.')+
+bar(sel('fac','State factor',Object.keys(D.attr).sort(),'EW_Global'),sel('dt','Effective session',[]))+
+grid(plot('water','Daily bridge','Sum of bars equals the change in the published reading'),plot('con','Indicator contributions','Net changes before rescaling and refit'))+
+wrap('<h3>Change components</h3>'+div('arows'))+
+call('Maximum absolute residual across state-factor changes is '+D.err.toExponential(2)+' SD. A refit first revalues yesterday’s information. The rescale column isolates normalization of surviving inputs at old weights. The residual refit includes universe, loading and factor-scale changes. Series entering or leaving availability are separated. The mixed bucket covers ambiguous orderings.'));
+function dates(){let k=$('fac').value,events=D.attr[k];element('dt',opts(events.slice().reverse().map(r=>r.Date.slice(0,10))));run()}
+function run(){let k=$('fac').value,day=$('dt').value,a=D.attr[k].find(r=>r.Date.startsWith(day));if(!a)return;
+let group=k.split('_').slice(1).join('_'),metric=group==='Global'?k:k.split('_')[0]+'_Group';
+let d=D.drivers.filter(r=>r.Date.startsWith(day)&&(group==='Global'||r.Group===group)).sort((a,b)=>Math.abs(b[metric])-Math.abs(a[metric]));
+let names=['Release','Revision','Availability','Mixed','Rescale','Refit'];
+draw('water',[{type:'waterfall',x:[...names,'Total'],y:[...names.map(n=>a[n]),0],measure:[...names.map(n=>'relative'),'total'],increasing:{marker:{color:col[0]}},decreasing:{marker:{color:col[1]}}}]);
+draw('con',[{type:'bar',orientation:'h',x:d.map(r=>r[metric]),y:d.map(r=>r.Feature),marker:{color:col[0]}}],{yaxis:{automargin:true}});table('arows',[a])}
+$('fac').onchange=dates;$('dt').onchange=run;dates()}
+function methods(){element('main',title('10 &nbsp; / &nbsp; Research file','Methods, sources and dictionaries','All forecasts, historical fits and loss tests were precomputed. Feature overlays, descriptive statistics and chart filters run locally. Changing catalog entries or model rules requires a Python rerun.')+
+bar(sel('doc','Document',Object.keys(D.doc)))+wrap('<div class="doc" id="text"></div>')+
+wrap('<h3>Release-date cross-checks before the two corrections</h3><p>Compare by native period. Different stages can appear under the same Bloomberg symbol. The macro data workbook distinguishes reported announcements, archive dates and confirmed pairs. Empty confirmations are never guessed.</p>'+div('cc'))+wrap('<h3>Indicator dictionary</h3>'+div('dd'))+wrap('<h3>Feature dictionary</h3>'+div('ff')));
+table('cc',D.crosscheck);table('dd',D.macro_data_dictionary);table('ff',M,['Feature','Formula','Family','Window','Frequency','Unit','Intuition','Limitation','Role','Direction']);
+bind('doc',()=>element('text',esc(D.doc[$('doc').value]).replace(/^#+ (.+)$/gm,'<b>$1</b>').replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')))}
+go(0);
+</script></body></html>

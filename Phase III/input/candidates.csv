@@ -1,0 +1,10 @@
+Group,Features
+Growth,RealState RealImpulse S_Activity I_Activity ActivityPC Acceleration Breadth ISM_M__Raw ISM_S__Impulse INDPRO__Growth3 NEWORDER__Growth3 TCU__Z DGORDER__Accel
+Consumption,S_Consumption I_Consumption PCEC96__Growth3 RSAFS__Growth3 RRSFS__Impulse CONF__Z
+Labor,S_Labor I_Labor PAYEMS__Jobs3 ICSA__Growth13 UNRATE__Change1 AWHMAN__Z TEMPHELPS__Growth3
+Housing,S_Housing I_Housing PERMIT__Growth12 HOUST__Growth3
+Inflation,S_Inflation I_Inflation CPIAUCSL__Growth12 CPILFESL__Impulse PCEPILFE__Growth3 AHETPI__Growth3 PPIACO__Growth12
+Credit,S_Credit I_Credit BUSLOANS__Growth3 DRTSCILM__Raw CreditGap
+Liquidity,S_PolicyLiquidity I_PolicyLiquidity DFF__Change91 M2SL__Growth12 WALCL__Growth13
+Surprise,Citi Bloomberg BEGrowth BEInflation CitiInflation Industry Labor Households Housing Surveys Retail Citi_d21 Bloomberg_d21 OwnActivity30 OwnPrice30
+Divergence,SoftGap HousingGap LaborGap Dispersion

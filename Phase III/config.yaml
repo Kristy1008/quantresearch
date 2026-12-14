@@ -1,0 +1,12 @@
+through: '2026-12-11'
+start: '2010-01-01'
+validation: 2016
+horizons: [21, 63, 126]
+primary: 63
+penalty_fraction: 0.20
+min_coverage: 0.90
+correlation_limit: 0.85
+max_features: 4
+seed: 314159
+replications: 1999
+regime_band: 0.20

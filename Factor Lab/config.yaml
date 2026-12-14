@@ -1,0 +1,12 @@
+version: "1.0"
+months: 120
+minimum: 36
+coverage: 0.8
+clip: 3.5
+windows:
+  D: [28, 56, 91, 121, 182, 365]
+  W: [4, 8, 13, 17, 26, 52]
+  M: [1, 2, 3, 4, 6, 12]
+  Q: [1, 2, 4]
+horizons: [21, 63, 126, 189, 252, 378, 504]
+methods: [EW, Balanced, Subset, Diffusion, PC1, PC2]

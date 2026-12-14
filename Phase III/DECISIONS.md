@@ -1,0 +1,24 @@
+# Phase III decisions • 12 December 2026
+
+## Scope and timing
+Restricted the objectives to price, earnings, valuation and sector behavior. The prior study already examined the same years. DESIGN.md was locked before the new comparisons. All results are retrospective. No new Bloomberg calls were required. Cached sector EPS were available aside from missing or nonpositive values. Real estate blended EPS starts in September 2016. Use 2019 onward to check sensitivity to the communications reorganization.
+
+## Interpretation of the three primary tests
+Weekly 63-session comparisons have 558 completed forecasts but only 42 disjoint windows on the first offset. None of the three paired loss comparisons survived Holm adjustment. Report losses and uncertainty together.
+
+1. EPS. The four-feature screen cut MSE by 6.93% versus the EPS history model. The paired 95% interval spans −18.07% to +33.88%. The sign of improvement reversed excluding 2020–21. Shorter and longer horizons were worse. The screen identified 45 of 80 down windows and gave 68 false warnings. History alone caught eight and gave 19 false warnings. The gain in sensitivity does not imply an improvement in overall direction accuracy.
+2. P/E. The screened extension increased MSE by 1.22% relative to history and market controls. A simple zero-change forecast had RMSE 7.22 log points against 7.91 for the screened forecast. Nonlinear extrapolation amplified large surprises. The evidence gives little support to valuation timing.
+3. Price. Forecasting components separately improved 63-session MSE by 5.38% versus the direct screened return model, but disjoint improvement was only 0.54%. The sum was 45.3% worse than the mean forecast. The realized component correlation was −0.42 and their forecast errors correlated −0.20. Opposing effects undermine simplistic growth-to-equity narratives. The shared-design replication gives the same forecast in both methods to numerical precision.
+
+## Follow-up checks
+The opening earnings slope is a useful competing explanation. At 63 sessions the sample mean blended change of 2.87 log points compares to 2.97 points of estimated carry. The positive share drops from 85.7% to 52.7% net of this proxy. Adding the slope to earnings history reduced MSE by 21.23%, with a percentile interval of 3.61% to 48.44%. The two-sided centered loss p-value is 0.060 and fails multiple-testing correction. Adding the original screen on top increased MSE by 11.26%. These are different estimands and the carry approximation cannot recover fixed-period revisions. CarryPlus reuses the original screen to isolate this question. The net-outcome check subtracts the same ex ante carry from predictions and realized outcomes.
+
+Credit state appeared in ten of eleven EPS screens. Dropping selected credit inputs worsened aggregate fitted replay performance. Its measured contribution to full-model error reduction was 8.56%. For valuation, housing impulse recurred, while other groups were unstable. Price often selected credit and housing impulses, yet the full price forecast underperformed simple baselines. Target selection is conditional on market controls and annual refits. Identical selection frequency does not guarantee importance.
+
+## Regime evidence
+Regimes were counted and economically checked before sector comparisons. State has 27 continuous runs, momentum 100. State and momentum answer different questions. Confirmation and the dead band reduce the number of switches. A run is an episode, with no assurance of independent macro shocks. Full observed runs are variable length. Entry and continuation forecasts have fixed lengths. Comparisons of relative log changes against beta residuals are robustness checks with different units.
+
+Energy underperformed in six of six weak-growth, high-inflation entries over the following 63 sessions. Price underperformance averaged 7.06 log points, shrinking to 3.78 when exceptional years were excluded. One negative or missing EPS endpoint prevents a complete bridge during 2020. In the five matched windows, relative EPS averaged +3.48 while relative multiple changes averaged −6.60. Technology gained 2.36 log points on average in the slowing and disinflationary momentum entry sample. Its unconditional gain was already 1.57 points. The exploratory calendar rotation jointly shifted entry sequences, preserved cross-sector outcome dependence and yielded no Holm discoveries among 88 sector comparisons. Neither pattern supports an allocation rule.
+
+## Next experiment
+Freeze the quarterly history-plus-slope benchmark. Store a prospective consensus snapshot before each release, a dated forecast, its eventual outcome and complete constituent-level fixed-year data when available. Judge the extra macro signal against carry and distinguish missed declines from false alarms. Require new independent sector transitions before interpreting apparent conditional performance as repeatable.

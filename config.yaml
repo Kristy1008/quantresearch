@@ -1,0 +1,22 @@
+start: '1990-01-01'
+as_of: '2026-12-11'
+target: SPX Index
+total_return: SPTR Index
+relative_to: ''
+horizons: [5, 21, 63, 126, 252]
+primary: 63
+validation: 2010
+test: 2020
+training_start: 2000
+min_months: 60
+coverage: 0.8
+window: 120
+clip: 3.5
+ridge: 1.0
+parallel_draws: 100
+meaningful: 0.10
+windows:
+  D: [28,91,365]
+  W: [4,13,52]
+  M: [3,6,12]
+  Q: [2,3,4]

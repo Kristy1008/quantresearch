@@ -1,0 +1,9 @@
+Group,Features
+Activity,INDPRO__Growth3 INDPRO__Growth12 ISM_M__Raw LongGrowth LongDelta RealState RealImpulse ActivityPC Breadth
+Labor,PAYEMS__Growth3 UNRATE__Raw AWHMAN__Z ICSA__Growth13 S_Labor
+Demand,PCEC96__Growth3 DSPIC96__Growth3 HOUST__Growth3 S_Housing
+Costs,CPIAUCSL__Growth3 CPIAUCSL__Growth12 CPILFESL__Growth12 PPIACO__Growth12 LongPrices LongPriceDelta S_Inflation
+Credit,BUSLOANS__Growth3 IG HY S_Credit
+Liquidity,M2SL__Growth3 Curve Y10 S_PolicyLiquidity
+News,Bloomberg Citi BEGrowth BEInflation CitiInflation Industry Surveys OwnActivity30 OwnPrice30
+Risk,VIX
