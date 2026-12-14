@@ -1,0 +1,40 @@
+ID,Mechanism
+LaborStrength,Combine hiring with hours and labor utilization. Negative claims and unemployment offset job gains. Balance both payroll windows within a single indicator.
+LaborPulse,Changes in hiring and working time can turn before utilization levels. Reverse increases in claims and unemployment.
+Layoffs,Distance above the claims low captures emerging distress. Continuing claims and temporary help separate short interruptions from persistent pressure.
+Tightness,Vacancies and voluntary quits signal outside options. Broad unemployment and insured unemployment measure unused capacity.
+LaborSlack,Broad and insured unemployment complement headline unemployment. Low participation can reflect demographics as well as weak demand.
+Wages,Compare recent wage speed and annual earnings with a slower compensation measure to expose composition risk.
+Prices,Combine headline and core inflation across two baskets. Retain both because release calendars and expenditure weights differ.
+InflationPulse,Compare annualized three-month pace with the trailing year in each index. A positive gap can precede a move in annual inflation.
+InflationTurn,Second differences of annual inflation separate a speeding trend from a high but stable rate. Base effects can dominate.
+StickyPrices,Combine robust median and trimmed measures with sticky prices and persistence of core readings. This does not measure item-level breadth.
+Upstream,Wholesale prices and gasoline transmission can differ in speed. Gasoline can also reflect supply shocks.
+Growth,Production and consumption measure current demand while payrolls and housing link it to resources and investment.
+GrowthPulse,Use changes in annual growth across real volumes and payrolls to detect synchronized acceleration.
+GrowthTurn,Second differences can warn of a change in momentum but amplify noisy releases and revisions.
+EarlyCycle,Permits and capital orders measure commitments. Hours and temporary work can adjust before headcount.
+Manufacturing,Output growth captures flows. Utilization and hours measure pressure against available capacity.
+Capex,Core orders signal equipment demand while construction and truck sales extend coverage. Nominal spending embeds inflation.
+OrderBalance,New orders support future production. Rising inventory relative to sales can discourage replenishment.
+Freight,Use multiple transport modes to distinguish physical throughput from changes in product prices.
+Consumption,Spending and retail show realized demand. Income ex transfers helps assess resources available to sustain it.
+SpendingPulse,Compare spending momentum with income and vehicle demand for a shift in discretionary demand.
+Housing,Permits and starts capture the pipeline. Sales absorb supply while excess months of inventory point to weakness.
+HousingPulse,Changes in the pipeline capture shifts before annual housing activity has fully turned.
+Squeeze,Real activity enters positively and consumer prices negatively. High values indicate growth with less inflation pressure.
+CreditSupply,Reverse bank tightening and delinquency pressure alongside loan growth. Loan volumes also reflect credit demand.
+CreditPulse,Compare changing loan growth across business household and real estate lending to detect synchronized deceleration.
+Liquidity,Money deposits and central bank balance sheet growth describe quantity conditions. Reserve demand can shift across policy frameworks.
+LiquidityPulse,Changes across money deposits and reserves measure the direction of liquidity creation.
+Policy,Standardized overnight rates relative to core inflation proxy policy pressure. The score has no real-rate units.
+BusinessMood,National and regional surveys include different firms and publication cycles. Regional overlap can overweight manufacturing.
+SurveyGap,Subtract recent production and consumption growth from business and household sentiment to isolate optimism.
+GrowthNews,Combine a published surprise index with signed deviations from survey expectations. Check individual coverage before interpreting breadth.
+LaborNews,Positive payroll surprises and lower-than-expected claims or unemployment point to a stronger labor tape.
+PriceNews,Positive news means hotter price releases relative to consensus. This direction can differ from good news for stocks.
+BroadNews,Vendor indexes summarize different surprise universes and decay conventions. Two Bloomberg inputs can overlap.
+NewsChange,Recent changes in published surprise scores separate improving news from a persistently high level.
+NewsPersistence,Average surprise scores over 63 sessions to reduce the weight on isolated release days.
+Funding,Treasury yields and investment grade and high yield spreads jointly describe market financing costs.
+Rates,Changes in short and long Treasury yields and investment grade spreads summarize recent market repricing.

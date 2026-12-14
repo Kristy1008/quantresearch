@@ -16,3 +16,4 @@ __pycache__/
 *.pyc
 !input/macro_universe.xlsx
 !src/report.html
+econ_cache/

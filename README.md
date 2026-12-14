@@ -1,6 +1,22 @@
-# US macro release monitor
+# Econ Research 1.0
 
-## Current research · Economic Factor Research Lab
+Use [econ_research](econ_research/README.md) for the maintained US economic factor library and equity strategy dashboard. Install CPython 3.12 and the approved Bloomberg Desktop API on an entitled workstation. Run these commands from the repository root.
+
+```powershell
+python -m pip install -r econ_research/requirements.txt
+python pull_data.py
+python main.py
+```
+
+Open **econ_research/output/econ_research.html** locally. The **Backtests** page includes net performance, drawdowns, positions, transaction costs and out-of-sample forecasts. Other views cover the economic database, feature selection, factor construction, equity comparisons, regimes, sectors, analogs, earnings and valuation.
+
+The source checkout excludes all data and generated reports. An approved existing snapshot can be imported with ECON_DATA_HOME. On an empty workstation the initial collector asks for authorization before downloading the historical universe. For scope, entitlements, troubleshooting and offline use see the [setup guide](econ_research/README.md). Use `python pull_data.py --plan` to inspect the request plan without acquiring data.
+
+## Earlier studies
+
+The archived documentation below uses the original workflow. Use `python pull_data.py --legacy` for the previous root collector. The older studies remain separately reproducible.
+
+## Previous research · Economic Factor Research Lab
 
 Open the standalone [中文因子实验室](Factor%20Lab/output/econ_factor_research_lab_zh.html) or [English lab](Factor%20Lab/output/econ_factor_research_lab_en.html). Start with the [user guide](Factor%20Lab/README.md) and [selection and timing notes](Factor%20Lab/METHODS.md). The [inventory](Factor%20Lab/output/economic_data_inventory.xlsx) covers sources and timing. The [review workbook](Factor%20Lab/output/factor_research_summary.xlsx) covers feature screening, factor definitions, annual weights and equity evidence. All 1,765 features and 234 factor versions remain available. The offline lab reads the prior cached outputs without refreshing the terminal. Keep analytical files local and licensed.
 

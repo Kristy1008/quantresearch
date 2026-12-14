@@ -1,0 +1,7 @@
+# Maintenance handoff
+
+Use this directory as the sole maintained implementation. Read README.md, KNOWLEDGE.md and PROGRESS.md. The primary assignment is a daily release-aware economic database and economically interpretable factor library. Trading and forecasting are downstream applications. Preserve the earlier directories and the dated archive. Do not redefine the Figure 23 institutional benchmark or silently splice reconstructed estimates onto it.
+
+Inspect data/metadata before collecting. Use the normal incremental planner. Never request a large history or full refresh without approval. Preserve the dated raw archive, empty ranges, unsupported request receipts and provider conflicts. Keep source secrets, private research artifacts, market histories, generated reports and company information out of version control. Do not publish or push without explicit authorization.
+
+Run python main.py for a cache-only rebuild or use --rebuild to force computation. Run python -m pytest tests -q and python tests/browser.py. Check a generated report offline. On a source-only checkout, prefer the authorized snapshot. A blank installation requires explicit initial scope approval and an entitled workstation. Do not treat skipped cache tests as a successful empirical validation. Review git status and the actual staged paths before any commit. Record material changes in KNOWLEDGE.md and progress in PROGRESS.md.

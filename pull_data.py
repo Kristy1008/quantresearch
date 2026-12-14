@@ -1,4 +1,14 @@
 """Resolve only missing caches unless explicitly refreshed. No writes to legacy."""
+if __name__ == '__main__':
+    import sys
+    if '--legacy' in sys.argv:
+        sys.argv.remove('--legacy')
+    else:
+        from pathlib import Path
+        import runpy
+        runpy.run_path(str(Path(__file__).resolve().parent / 'econ_research' / 'pull_data.py'), run_name='__main__')
+        raise SystemExit
+
 from src.settings import *
 from src.terminal import Desktop,probe,now
 import argparse,zipfile,io,time,hashlib,requests

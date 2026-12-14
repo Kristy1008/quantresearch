@@ -1,3 +1,7 @@
+# Current workflow
+
+Use econ_research/AGENTS.md and econ_research/README.md for the current project. The root runners delegate to that folder. Instructions below describe previous studies. Preserve their sources and evidence.
+
 # Handoff
 
 The primary deliverable is now Factor Lab. Start with Factor Lab/README.md, METHODS.md, PROGRESS.md and the dated notes in KNOWLEDGE.md. The user prioritizes transparent macro inputs and construction over further forecast expansion. Keep the previous equity dashboards intact. Use the cached pipeline via python run_lab.py from Factor Lab. The main entry point blocks network calls and vendor imports. Do not refresh the Bloomberg archive by default. Seek approval for substantial acquisitions using input/gaps.csv. Verify with python -m pytest tests -q, python tests/browser_check.py and python tests/browser_math.py. Track archived release dates, verified dates, conflicts and lagged vendor series separately. Avoid leakage from diagnostic flags, full-sample charts and fixed-vintage overlays. Preserve the signed hypotheses and their economic rationale in versioned inputs. Never commit or publish licensed artifacts.

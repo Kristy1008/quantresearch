@@ -1,0 +1,40 @@
+ID,Family,Concept,Label,Core,Inputs
+LaborStrength,Labor,State,Labor strength,1,PAYEMS__Jobs3 -UNRATE__Raw AWHMAN__Raw TEMPHELPS__Growth12 -ICSA__MA4 -CCSA__MA4 PAYEMS__Growth12
+LaborPulse,Labor,Momentum,Change in hiring and hours,1,PAYEMS__Impulse AWHMAN__Impulse TEMPHELPS__Impulse -ICSA__Growth13 -CCSA__Growth13 -UNRATE__Impulse
+Layoffs,Labor,Stress,Emerging layoff pressure,1,ICSA__FromLow ICSA__Change4 CCSA__Growth13 JTSLDR__Raw IURSA__Impulse -TEMPHELPS__Growth3
+Tightness,Labor,State,Labor market tightness,0,JTSQUR__Raw JTSJOR__Raw -UNRATE__Raw -U6RATE__Raw -IURSA__Raw
+LaborSlack,Labor,Stress,Underutilization and participation,0,U6RATE__Raw UNRATE__Raw -CIVPART__Raw IURSA__Raw
+Wages,Labor,Prices,Wage pressure,0,AHETPI__Growth12 ECIWAG__Growth4 AHETPI__Annual3
+Prices,Inflation,State,Consumer inflation,1,CPIAUCSL__Growth12 CPILFESL__Growth12 PCEPI__Growth12 PCEPILFE__Growth12
+InflationPulse,Inflation,Momentum,Short pace versus trailing year,1,CPIAUCSL__PaceGap CPILFESL__PaceGap PCEPI__PaceGap PCEPILFE__PaceGap
+InflationTurn,Inflation,Acceleration,Inflation acceleration,0,CPIAUCSL__Accel CPILFESL__Accel PCEPI__Accel PCEPILFE__Accel
+StickyPrices,Inflation,Persistence,Underlying inflation pressure,1,CORESTICKM159SFRBATL__Raw PCETRIM12M159SFRBDAL__Raw MEDCPIM158SFRBCLE__MA3 CPILFESL__Persist PCEPILFE__Persist
+Upstream,Inflation,Prices,Producer and energy costs,0,PPIACO__Growth12 GASREGW__Growth52 PPIACO__Impulse
+Growth,Growth,State,Real economy across four blocks,1,INDPRO__Growth12 PCEC96__Growth12 PAYEMS__Growth12 HOUST__Growth12
+GrowthPulse,Growth,Momentum,Real growth momentum,1,INDPRO__Impulse PCEC96__Impulse PAYEMS__Impulse HOUST__Impulse CMRMTSPL__Impulse
+GrowthTurn,Growth,Acceleration,Acceleration in real activity,0,INDPRO__Accel PCEC96__Accel PAYEMS__Accel HOUST__Accel
+EarlyCycle,Growth,Leading,Forward commitments and early labor,0,PERMIT__Growth3 NEWORDER__Growth3 TEMPHELPS__Growth3 AWHMAN__Impulse -ICSA__Growth13
+Manufacturing,Growth,State,Production and capacity,0,IPMAN__Growth12 TCU__Raw INDPRO__Growth12 AWHMAN__Raw
+Capex,Growth,Leading,Capital goods demand,0,NEWORDER__Growth3 HTRUCKSSAAR__MA3 TTLCONS__Growth3 NEWORDER__Growth12
+OrderBalance,Growth,Leading,New orders versus inventory burden,0,AMTMNO__Growth3 -ISRATIO__Raw DGORDER__Growth3 -ISRATIO__Impulse
+Freight,Growth,State,Freight and transport volumes,0,TSIFRGHT__Growth12 RAILFRTCARLOADSD11__Growth12 TRFVOLUSM227SFWA__Growth12
+Consumption,Consumption,State,Real household demand,1,PCEC96__Growth12 DSPIC96__Growth12 RRSFS__Growth12 W875RX1__Growth12 TOTALSA__MA3
+SpendingPulse,Consumption,Momentum,Household spending momentum,0,PCEC96__Impulse DSPIC96__Impulse RRSFS__Impulse TOTALSA__Impulse
+Housing,Housing,State,Residential construction and sales,1,PERMIT__Growth12 HOUST__Growth12 HSN1F__Growth12 -MSACSR__Raw
+HousingPulse,Housing,Momentum,Residential cycle change,0,PERMIT__Impulse HOUST__Impulse HSN1F__Impulse -MSACSR__Impulse
+Squeeze,Growth,Divergence,Real growth less inflation pressure,0,PCEC96__Growth12 -CPIAUCSL__Growth12 INDPRO__Growth12 PAYEMS__Growth12 -PCEPI__Growth12
+CreditSupply,Credit,State,Lending availability,1,-DRTSCILM__Raw TOTLL__Growth52 BUSLOANS__Growth12 -DRCCLACBS__Raw
+CreditPulse,Credit,Momentum,Credit growth impulse,0,TOTLL__Impulse BUSLOANS__Impulse TOTALSL__Impulse REALLN__Impulse
+Liquidity,PolicyLiquidity,State,Money and deposit growth,1,M2SL__Growth12 DPSACBW027SBOG__Growth52 WALCL__Growth52 WRESBAL__Growth52
+LiquidityPulse,PolicyLiquidity,Momentum,Money and reserve impulse,0,M2SL__Impulse DPSACBW027SBOG__Impulse WALCL__Impulse WRESBAL__Impulse
+Policy,PolicyLiquidity,State,Policy pressure versus inflation,0,DFF__Raw -PCEPILFE__Growth12 -CPILFESL__Growth12
+BusinessMood,Surveys,State,Survey activity,1,ISM_M__Raw ISM_S__Raw NFIB__Raw CHICAGO__Raw EMPIRE__Raw GACDFSA066MSFRBPHI__Raw BACTSAMFRBDAL__Raw
+SurveyGap,Surveys,Divergence,Survey optimism versus hard activity,0,ISM_M__Raw -INDPRO__Growth3 CONF__Raw -PCEC96__Growth3
+GrowthNews,Surprise,News,Growth surprises,1,BEGrowth__Raw EvtManufacturing__News EvtServices__News EvtSales__News EvtGDP__News
+LaborNews,Surprise,News,Labor surprises,1,EvtPayroll__News EvtClaims__News EvtJoblessRate__News
+PriceNews,Surprise,News,Inflation surprises,1,EvtCPI__News EvtCoreCPI__News EvtCorePCE__News BEInflation__Raw
+BroadNews,Surprise,News,Published macro surprises,0,Bloomberg__Raw Citi__Raw BEGrowth__Raw
+NewsChange,Surprise,Momentum,Change in published surprises,0,Bloomberg__Change21 Citi__Change21 BEGrowth__Change21
+NewsPersistence,Surprise,Persistence,Persistent optimism in surprises,0,Bloomberg__MA63 Citi__MA63 BEGrowth__MA63
+Funding,Markets,Stress,Market funding pressure,0,IG__Raw HY__Raw Y10__Raw
+Rates,Markets,Momentum,Changes in borrowing rates,0,Y2__Change21 Y10__Change21 IG__Change21

@@ -1,0 +1,8 @@
+Area,Proposed fields,Reason,Timing required,Status
+Consumer prices,BLS detailed food energy goods shelter and services indexes plus lagged relative importance,True cross-sectional inflation breadth and shelter exclusions,Monthly vintage and basket weight publication date,Approval before acquisition
+Services,BEA real services consumption and services output,Separate measured demand from purchasing manager sentiment,First print and revision histories,Approval before acquisition
+International,US export orders and foreign production plus trade weights,External demand separate from US activity,Release histories by country and time zone,Approval before acquisition
+Households,Second independent consumer sentiment index and inflation expectations,Compare survey composition with the existing CONF series,Preliminary and final timestamps,Approval before acquisition
+Inventory,Real wholesale and retail inventories by industry,Identify real restocking separately from nominal orders,Prior vintage and revision log,Approval before acquisition
+Expectations,Constituent consensus snapshots and vintage index files,Verify pre-release polls and published history backfill risk,Time stamped pre-release and post-release data,Approval before acquisition
+Earnings,Fixed fiscal year estimates saved by observation date and fiscal year,Separate true revisions from mechanical 1BF roll,Fiscal calendar and dated estimates,Approval before acquisition
